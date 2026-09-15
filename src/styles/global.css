@@ -1,4 +1,7 @@
-/* src/styles/fonts.css */
+/* src/styles/global.css */
+@import "tailwindcss";
+
+/*  FUENTES LOCALES */
 @font-face {
   font-family: "Genera Grotesk";
   src: url("/fonts/genera-grotesk.ttf") format("truetype");
@@ -13,21 +16,66 @@
   font-display: swap;
 }
 
-*::-webkit-scrollbar {
-  width: none;
+/* CONFIGURACIÓN DEL TEMA (TAILWIND V4) */
+@theme {
+  /* BACKGROUND IMAGES */
+  --background-image-feature: url('https://placehold.co');
+
+  /* ENLAZAR FUENTES AL MOTOR */
+  --font-primaryFont: 'Genera Grotesk', sans-serif;
+  --font-secondaryFont: 'Archivo', sans-serif;
+
+  /* PALETA DE COLORES */
+  --color-primaryColor: #F6F6F6;
+  --color-secondaryColor: #F99929;
+  --color-terciaryColor: #0a0a0a;
+  --color-Red: #874545;
+  --color-Green: #45874C;
+  --color-lightGreyFade: rgba(9, 9, 9, 0.71);
+  --color-blackBackground: #0A0A0A; 
+  
+  --color-forSale: #71C630;
+  --color-forRent: #4FB09D;
+  --color-Sold: #B04F4F;
+  --color-forRentTemp: #FC9E4F;
+
+  /* 📱 BREAKPOINTS (PANTALLAS) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
 }
+
+/* 🛠️ UTILITIES PERSONALIZADOS */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*  ESTILOS GLOBALES (SCROLLBARS POR DEFECTO Y FIREFOX) */
+*::-webkit-scrollbar {
+  width: 8px; /* Ajustado de 'none' a '8px' para que los estilos del thumb funcionen */
+}
+
 *::-webkit-scrollbar-track {
   background: transparent; /* Fondo transparente para que se vea el layout */
 }
+
 *::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.2); /* Barra semi-blanca */
   border-radius: 20px;
 }
+
 *::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.4);
 }
-/* Firefox */
+
+/* Soporte específico de Firefox */
 * {
-  scrollbar-width: none;
-  scrollbar-color: rgb(249, 153, 41, 0.75) transparent;
+  scrollbar-width: thin; /* Ajustado de 'none' para que la barra naranja nativa sea visible */
+  scrollbar-color: rgba(249, 153, 41, 0.75) transparent;
 }

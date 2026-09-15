@@ -1,16 +1,10 @@
 import { defineConfig } from 'astro/config';
-import tailwind from "@astrojs/tailwind";
+import node from '@astrojs/node';
+import react from '@astrojs/react';
 
-import react from "@astrojs/react";
-import { propsToFilename } from 'astro/assets/utils';
-
-import node from "@astrojs/node";
-
-// https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), react()],
-
-  adapter: node({
-    mode: "standalone"
-  })
+  output: 'server',
+  adapter: node({ mode: 'standalone' }),
+  integrations: [react()]
+  // No agregues nada en vite.plugins para Tailwind
 });
