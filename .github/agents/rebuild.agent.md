@@ -1,14 +1,9 @@
 ---
 name: rebuild
 description: Rebuild agent. Creates a clean branch, wipes the working tree, and rebuilds the project from scratch using the old code as a read-only reference.
-tools:
-  - terminal
-  - file_search
-  - read_file
-  - edit_file
-  - create_file
-  - run_command
+tools: ['execute', 'read', 'edit', 'search']
 ---
+
 
 # Rebuild Agent
 
